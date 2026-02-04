@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Data Produk{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">📦 Produk Bisa Dijual</h3>
+
+<a href="{% url 'produk_tambah' %}" class="btn btn-primary mb-3">➕ Tambah Produk</a>
+
+<div class="card shadow">
+<div class="card-body">
+
+<table class="table table-bordered table-hover">
+<thead class="table-dark">
+<tr>
+    <th>ID</th>
+    <th>Nama</th>
+    <th>Harga</th>
+    <th>Kategori</th>
+    <th>Status</th>
+    <th>Aksi</th>
+</tr>
+</thead>
+
+<tbody>
+{% for p in produk %}
+<tr>
+    <td>{{ p.id_produk }}</td>
+    <td>{{ p.nama_produk }}</td>
+    <td>Rp {{ p.harga|floatformat:0 }}</td>
+    <td>{{ p.kategori.nama_kategori }}</td>
+    <td><span class="badge bg-success">{{ p.status.nama_status }}</span></td>
+    <td>
+        <a href="{% url 'produk_edit' p.id_produk %}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="{% url 'produk_hapus' p.id_produk %}" 
+           onclick="return confirm('Yakin hapus?')" 
+           class="btn btn-danger btn-sm">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+{% endblock %}
